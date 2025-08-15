@@ -8,9 +8,10 @@ WORKDIR /application
 COPY app /application/
 COPY app.js /application/
 
-RUN apt-get update -y && \
-    apt-get install npm -y && \
-    cd app
+RUN apt-get update -y
+RUN apt-get install npm -y
+RUN apt-get npm start
+RUN cd app
 
 ENTRYPOINT [ "node" ]
 CMD [ "app.js", "3000"]
