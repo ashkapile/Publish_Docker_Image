@@ -1,19 +1,17 @@
 FROM ubuntu:latest
 
 # Create app user and group
-RUN addgroup app && adduser -S -G app app
+#RUN addgroup app && adduser -S -G app app
 
-WORKDIR /application
+WORKDIR /app
 
-COPY app /application/
-COPY app.js /application/
+COPY app/ /app/
+COPY index.js /app/
 
 RUN apt-get update -y
 RUN apt-get install npm -y
-RUN apt-get npm start
-RUN cd app
+RUN cd /app
 
-ENTRYPOINT [ "node" ]
-CMD [ "app.js", "3000"]
+EXPOSE 3000
 
-
+CMD ["npm", "start"]
